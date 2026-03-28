@@ -34,8 +34,8 @@ const Login = () => {
 
   // Clear messages when component mounts
   useEffect(() => {
-    clearMessages();
-  }, [isLoginMode, clearMessages]);
+  clearMessages();
+  }, [isLoginMode]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;

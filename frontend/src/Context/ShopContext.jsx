@@ -1,6 +1,5 @@
-import React, { createContext, useContext, useReducer, useEffect } from 'react';
-
-// Initial state
+// Replace line 1 with this:
+import React, { createContext, useContext, useReducer, useEffect, useCallback } from 'react';// Initial state
 const initialState = {
   // User state
   user: null,
@@ -244,12 +243,14 @@ const shopReducer = (state, action) => {
       };
 
     case actionTypes.CLEAR_MESSAGES:
+      // Add this line to stop the loop: if there are no messages, do nothing!
+      if (!state.error && !state.success) return state; 
+      
       return {
         ...state,
         error: null,
         success: null
       };
-
     // Post actions
     case actionTypes.SET_POSTS:
       return {
@@ -539,9 +540,9 @@ export const ShopProvider = ({ children }) => {
   };
 
   // UI methods
-  const clearMessages = () => {
+  const clearMessages = useCallback(() => {
     dispatch({ type: actionTypes.CLEAR_MESSAGES });
-  };
+  }, []);
 
   // Post methods
   const fetchPosts = async (filters = {}) => {

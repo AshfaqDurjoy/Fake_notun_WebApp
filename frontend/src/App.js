@@ -37,7 +37,7 @@ const MessageCleaner = () => {
 function App() {
   return (
     <ShopProvider>
-      <Router>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <div className="App min-h-screen bg-gray-50">
           {/* Navigation */}
           <Navbar />
